@@ -119,7 +119,7 @@ class _AddressChangeScreenState extends State<AddressChangeScreen> {
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.getApiResponse(ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getAddressByidoffice+"?timestamp="+apiHelper.getRandomnumber()+"&id="+widget.cartOrderData!.orderdata!.addressId.toString());
+    String response=await apiHelper.getApiResponse(ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getAddressByidoffice+"?timestamp="+apiHelper.getRandomnumber()+"&id="+widget.cartOrderData!.orderdata!.addressId.toString(),context);
 
     print(response);
 
@@ -207,7 +207,7 @@ class _AddressChangeScreenState extends State<AddressChangeScreen> {
 
                      ApiHelper apiHelper=new ApiHelper();
 
-                     String response=await apiHelper.postApiResponse(ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.addNewAddress+"?timestamp="+apiHelper.getRandomnumber(),ap);
+                     String response=await apiHelper.postApiResponse(ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.addNewAddress+"?timestamp="+apiHelper.getRandomnumber(),ap,context);
 
                      print(response);
 
@@ -508,7 +508,7 @@ class _AddressChangeScreenState extends State<AddressChangeScreen> {
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.postApiResponse(ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.updateUserAndAddressIdOrder+"?timestamp="+apiHelper.getRandomnumber(),ap);
+    String response=await apiHelper.postApiResponse(ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.updateUserAndAddressIdOrder+"?timestamp="+apiHelper.getRandomnumber(),ap,context);
 
     print(response);
 

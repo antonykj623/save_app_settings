@@ -7,6 +7,8 @@ import 'package:recharge_retry/web/apiservices.dart';
 import 'package:recharge_retry/widgets/native_prefs.dart';
 import 'package:recharge_retry/widgets/service_dashboard.dart';
 
+import '../web/deviceinfohelper.dart';
+
 class LoginPage extends StatefulWidget {
   const LoginPage({Key? key}) : super(key: key);
 
@@ -30,17 +32,19 @@ class _LoginPageState extends State<LoginPage> {
     setState(() => _isLoading = true);
 
     // 🔹 Simulate API call
-
+    final helper = DeviceInfoHelper();
+    final deviceInfo = await helper.buildDeviceInfoString();
 
     Map<String,String>mp=new HashMap();
     mp['mobile']=_usernameController.text.trim();
     mp['password']=_passwordController.text.trim();
+    mp['uuid']=deviceInfo.toString();
 
     ApiHelper apiHelper=new ApiHelper();
 
     String loginurl=ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.userLoginForStaff+"?q="+apiHelper.getRandomnumber();
 
-    String response=await apiHelper.postApiResponse(loginurl, mp);
+    String response=await apiHelper.postApiResponse(loginurl, mp,context);
 
 
 
@@ -52,7 +56,9 @@ class _LoginPageState extends State<LoginPage> {
     if(js['status']==1)
       {
 
-String data=js['data'].toString();
+String data=js['token'].toString();
+String id=js['data'].toString();
+await NativePrefs.saveValue("user_id", id);
 await NativePrefs.saveValue("Token", data);
 
 Navigator.pushReplacement(context,

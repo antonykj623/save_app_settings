@@ -119,7 +119,7 @@ class _RechargeReportPageState extends State<RechargeReportPage> {
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.getApiResponse(urldata);
+    String response=await apiHelper.getApiResponse(urldata,context);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
 Navigator.pop(context);

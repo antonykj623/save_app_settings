@@ -36,7 +36,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
     mp["orderidToupdate"]=orderidtoupdate;
 
 
-    String result=await new ApiHelper().postApiResponse(ur, mp);
+    String result=await new ApiHelper().postApiResponse(ur, mp,context);
     Navigator.pop(context);
     var js=jsonDecode(result);
     if(js["status"]==1)
@@ -207,7 +207,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
 
             ApiHelper apihelper=new ApiHelper();
-            String js=await apihelper.getApiResponse(ur);
+            String js=await apihelper.getApiResponse(ur,context);
 
             Navigator.pop(context);
 

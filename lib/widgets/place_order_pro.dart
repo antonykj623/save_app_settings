@@ -381,7 +381,7 @@ class _PlaceOrderProState extends State<PlaceOrderPro> {
                             String response = await apiHelper.postApiResponse(
                                 "https://mysaving.in/IntegraAccount/ecommerce_api_web/createComplimentryOrder.php" +
                                     "?timestamp=" + apiHelper.getRandomnumber(),
-                                mp);
+                                mp,context);
                             Navigator.pop(context);
                             print(response);
 //String d = jsonDecode(response);
@@ -404,7 +404,7 @@ class _PlaceOrderProState extends State<PlaceOrderPro> {
                               ApiHelper apiHelper = new ApiHelper();
 
                               String data1 = await apiHelper.getApiResponse(
-                                  urldata);
+                                  urldata,context);
                             }
                           }
                           else {
@@ -688,7 +688,7 @@ class _PlaceOrderProState extends State<PlaceOrderPro> {
 
                                             ApiHelper apiHelper=new ApiHelper();
 
-                                            String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api_web/addAddress.php"+"?timestamp="+apiHelper.getRandomnumber(),ap);
+                                            String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api_web/addAddress.php"+"?timestamp="+apiHelper.getRandomnumber(),ap,context);
 
                                             print(response);
 

@@ -362,7 +362,9 @@ getCartOrder(date);
     DateTime dateTime = DateTime.parse(dateStr);
     String formatted = DateFormat('dd-MM-yyyy hh:mm a').format(dateTime);
     String urldata=ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getOrderItemDetails+"?orderid="+crdata.orderdata!.id.toString()+"&timestamp="+apiHelper.getRandomnumber();
-    String response=await apiHelper.getApiResponse(urldata);
+
+
+    String response=await apiHelper.getApiResponse(urldata,context);
 
       Navigator.pop(context);
 
@@ -421,7 +423,7 @@ getCartOrder(date);
     String urldata=ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getOrderWithAddress+"?timestamp="+apiHelper.getRandomnumber()+"&dateorder="+dateorder;
 
     print(urldata);
-    String response=await apiHelper.getApiResponse(urldata);
+    String response=await apiHelper.getApiResponse(urldata,context);
       WidgetsBinding.instance.addPostFrameCallback((_) {
 Navigator.pop(context);
       });

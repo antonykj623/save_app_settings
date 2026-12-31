@@ -6,6 +6,7 @@ import 'package:recharge_retry/widgets/searchuser.dart';
 import '../domain/ProfileEntity.dart';
 import '../domain/cart_order_details_entity.dart';
 import '../domain/cart_order_entity.dart';
+import '../web/ApiMethodes.dart';
 import '../web/apiservices.dart';
 import 'address_change_screen.dart';
 
@@ -51,7 +52,7 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.getApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/getSaveTrackerCount.php?timestamp="+apiHelper.getRandomnumber()+"&id="+widget.cartOrderData.orderdata!.regId.toString());
+    String response=await apiHelper.getApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/getSaveTrackerCount.php?timestamp="+apiHelper.getRandomnumber()+"&id="+widget.cartOrderData.orderdata!.regId.toString(),context);
 
     print(response);
 
@@ -79,7 +80,14 @@ class _UserDetailsPageState extends State<UserDetailsPage> {
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.getApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/getProfilebyID.php?timestamp="+apiHelper.getRandomnumber()+"&id="+widget.cartOrderData.orderdata!.regId.toString());
+    String urldata=ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getProfilebyID+"?timestamp="+apiHelper.getRandomnumber()+"&id="+widget.cartOrderData.orderdata!.regId.toString();
+
+
+    // String response=await apiHelper.getApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/getProfilebyID.php?timestamp="+apiHelper.getRandomnumber()+"&id="+widget.cartOrderData.orderdata!.regId.toString());
+
+
+    String response=await apiHelper.getApiResponse(urldata,context);
+
 
     print(response);
 

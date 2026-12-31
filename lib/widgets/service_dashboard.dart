@@ -29,6 +29,7 @@ import 'dialogbox/searchorder.dart';
 import 'kyc/k_y_c_approved_page.dart';
 import 'kyc/kycupdatedpage.dart';
 import 'kycform.dart';
+import 'native_prefs.dart';
 
 
 class SaveAppServicesScreen extends StatefulWidget {
@@ -174,6 +175,8 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
               );
 
               if (confirmed == true) {
+
+                await NativePrefs.saveValue("Token", "");
                 // Perform delete action
                 Navigator.pushReplacement(context,
                     MaterialPageRoute(builder:
@@ -321,7 +324,7 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
                       String ur=ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getOrderDetailsByIDStaff+"?timestamp="+new ApiHelper().getRandomnumber()+"&orderid="+result;
 
                       ApiHelper apihelper=new ApiHelper();
-                      String js=await apihelper.getApiResponse(ur);
+                      String js=await apihelper.getApiResponse(ur,context);
 
                       Navigator.pop(context);
 
@@ -389,7 +392,7 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
 
 
 
-                          String response=await apiHelper.getApiResponse(urldata);
+                          String response=await apiHelper.getApiResponse(urldata,context);
 
                           Navigator.pop(context);
 
@@ -765,11 +768,11 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
 
     ApiHelper.showLoaderDialog(context);
     String a=DateTime.now().microsecondsSinceEpoch.toString();
-    String urldata=ApiMethodeCredentials.saveapp_baseurl+ApiMethodeCredentials.getAutoPoolCount+"?timestamp="+a+"&userid="+usr.id;
+    String urldata=ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getAutoPoolCount+"?timestamp="+a+"&userid="+usr.id;
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.getApiResponse(urldata);
+    String response=await apiHelper.getApiResponse(urldata,context);
     Navigator.pop(context);
 
     var js= jsonDecode(response) ;
@@ -944,11 +947,11 @@ updateProCount(usedcount, availablecount, totalcount, info['reg_id']);
     mp["reg_id"]=regid;
 
     String a=DateTime.now().microsecondsSinceEpoch.toString();
-    String urldata=ApiMethodeCredentials.saveapp_baseurl+ApiMethodeCredentials.updateAutopoolCount+"?timestamp="+a;
+    String urldata=ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.updateAutopoolCount+"?timestamp="+a;
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.postApiResponse(urldata,mp);
+    String response=await apiHelper.postApiResponse(urldata,mp,context);
     Navigator.pop(context);
 
     var js= jsonDecode(response) ;

@@ -76,7 +76,7 @@ class _WalletBalanceState extends State<WalletBalance> {
 
               ApiHelper apiHelper=new ApiHelper();
 
-              String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/updateWalletBalanceStaff.php?timestamp="+apiHelper.getRandomnumber()+"&user_id="+userd.id.toString(),mp);
+              String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/updateWalletBalanceStaff.php?timestamp="+apiHelper.getRandomnumber()+"&user_id="+userd.id.toString(),mp,context);
 
               print(response);
 
@@ -115,7 +115,7 @@ class _WalletBalanceState extends State<WalletBalance> {
 
               ApiHelper apiHelper=new ApiHelper();
 
-              String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/updateWalletBalanceStaff.php?timestamp="+apiHelper.getRandomnumber()+"&user_id="+userd.id.toString(),mp);
+              String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/updateWalletBalanceStaff.php?timestamp="+apiHelper.getRandomnumber()+"&user_id="+userd.id.toString(),mp,context);
 
               print(response);
 
@@ -297,7 +297,7 @@ class _WalletBalanceState extends State<WalletBalance> {
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.getApiResponse(ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getWalletbalanceforoffice+"?timestamp="+apiHelper.getRandomnumber()+"&user_id="+userd.id.toString());
+    String response=await apiHelper.getApiResponse(ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getWalletbalanceforoffice+"?timestamp="+apiHelper.getRandomnumber()+"&user_id="+userd.id.toString(),context);
 
     print(response);
 
@@ -335,7 +335,7 @@ class _WalletBalanceState extends State<WalletBalance> {
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.getApiResponse(ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getwalletTransactionsForOffice+"?timestamp="+apiHelper.getRandomnumber()+"&user_id="+userd.id.toString());
+    String response=await apiHelper.getApiResponse(ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getwalletTransactionsForOffice+"?timestamp="+apiHelper.getRandomnumber()+"&user_id="+userd.id.toString(),context);
 
     print(response);
 

@@ -72,7 +72,7 @@ class _UpdateOrderToInvoiceState extends State<UpdateOrderToInvoice> {
 
     ApiHelper apiHelper=new ApiHelper();
 
-String data=await apiHelper.getApiResponse(urldata);
+String data=await apiHelper.getApiResponse(urldata,context);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Navigator.pop(context);
@@ -197,7 +197,7 @@ String data=await apiHelper.getApiResponse(urldata);
 
                         ApiHelper apiHelper=new ApiHelper();
 
-                        String data=await apiHelper.getApiResponse(urldata);
+                        String data=await apiHelper.getApiResponse(urldata,context);
 
                         WidgetsBinding.instance.addPostFrameCallback((_) {
 

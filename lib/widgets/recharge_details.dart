@@ -502,7 +502,7 @@ genstatus=0;
 
           ApiHelper apiHelper=new ApiHelper();
 
-          String response=await apiHelper.postApiResponse(ApiMethodeCredentials.saveapp_rechargebaseurl+ApiMethodeCredentials.updateRechargeDetails+"?timestamp="+apiHelper.getRandomnumber(),mp);
+          String response=await apiHelper.postApiResponse(ApiMethodeCredentials.saveapp_rechargebaseurl+ApiMethodeCredentials.updateRechargeDetails+"?timestamp="+apiHelper.getRandomnumber(),mp,context);
 
           Navigator.pop(context);
 
@@ -559,7 +559,7 @@ genstatus=0;
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.getApiResponse(ApiMethodeCredentials.saveapp_rechargebaseurl+ApiMethodeCredentials.updateOperatorDetails+"?timestamp="+apiHelper.getRandomnumber()+"&operator="+operator.toString()+"&id="+rechargeListData.rechargid.toString()+"&operator_code="+operatorcode);
+    String response=await apiHelper.getApiResponse(ApiMethodeCredentials.saveapp_rechargebaseurl+ApiMethodeCredentials.updateOperatorDetails+"?timestamp="+apiHelper.getRandomnumber()+"&operator="+operator.toString()+"&id="+rechargeListData.rechargid.toString()+"&operator_code="+operatorcode,context);
 
     Navigator.pop(context);
   }
@@ -575,7 +575,7 @@ genstatus=0;
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.getApiResponse(ApiMethodeCredentials.saveapp_rechargebaseurl+ApiMethodeCredentials.updateRechargeStatus+"?timestamp="+apiHelper.getRandomnumber()+"&status="+rechargestatus.toString()+"&id="+rechargeListData.rechargid.toString());
+    String response=await apiHelper.getApiResponse(ApiMethodeCredentials.saveapp_rechargebaseurl+ApiMethodeCredentials.updateRechargeStatus+"?timestamp="+apiHelper.getRandomnumber()+"&status="+rechargestatus.toString()+"&id="+rechargeListData.rechargid.toString(),context);
 
     Navigator.pop(context);
 
@@ -609,7 +609,7 @@ async {
 
   ApiHelper apiHelper=new ApiHelper();
 
-  String response=await apiHelper.getApiResponse(ApiMethodeCredentials.saveapp_rechargebaseurl+ApiMethodeCredentials.updateGenStatus+"?timestamp="+apiHelper.getRandomnumber()+"&status="+genstatus.toString()+"&id="+rechargeListData.rechargid.toString());
+  String response=await apiHelper.getApiResponse(ApiMethodeCredentials.saveapp_rechargebaseurl+ApiMethodeCredentials.updateGenStatus+"?timestamp="+apiHelper.getRandomnumber()+"&status="+genstatus.toString()+"&id="+rechargeListData.rechargid.toString(),context);
 
   Navigator.pop(context);
 

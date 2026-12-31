@@ -8,7 +8,7 @@
         android:label="Save App Settings"
         android:name="${applicationName}"
         android:enableOnBackInvokedCallback="true"
-        android:icon="@mipmap/icon">
+        android:icon="@mipmap/sicon">
         <activity
             android:name=".MainActivity"
             android:exported="true"

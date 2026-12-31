@@ -77,7 +77,7 @@ class _WalletPointsState extends State<WalletPoints> {
 
                 ApiHelper apiHelper=new ApiHelper();
 
-                String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/changewalletPointsByStaff.php?timestamp="+apiHelper.getRandomnumber()+"&user_id="+usr.id.toString(),mp);
+                String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/changewalletPointsByStaff.php?timestamp="+apiHelper.getRandomnumber()+"&user_id="+usr.id.toString(),mp,context);
 
                 print(response);
 
@@ -114,7 +114,7 @@ class _WalletPointsState extends State<WalletPoints> {
 
                 ApiHelper apiHelper=new ApiHelper();
 
-                String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/updateWalletPointsStaff.php?timestamp="+apiHelper.getRandomnumber()+"&user_id="+usr.id.toString(),mp);
+                String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/updateWalletPointsStaff.php?timestamp="+apiHelper.getRandomnumber()+"&user_id="+usr.id.toString(),mp,context);
 
                 print(response);
 
@@ -254,7 +254,7 @@ class _WalletPointsState extends State<WalletPoints> {
     String urldata=ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getWalletPointsOffice+"?timestamp="+apiHelper.getRandomnumber()+"&user_id="+usr.id;
 
     print(urldata);
-    String response=await apiHelper.getApiResponse(urldata);
+    String response=await apiHelper.getApiResponse(urldata,context);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Navigator.pop(context);
     });
@@ -282,7 +282,7 @@ getWalletPointsTransaction()async{
   String urldata=ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getWalletPointsTransactionOffice+"?timestamp="+apiHelper.getRandomnumber()+"&user_id="+usr.id;
 
   print(urldata);
-  String response=await apiHelper.getApiResponse(urldata);
+  String response=await apiHelper.getApiResponse(urldata,context);
   WidgetsBinding.instance.addPostFrameCallback((_) {
     Navigator.pop(context);
   });

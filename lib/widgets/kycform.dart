@@ -719,7 +719,7 @@ class _KYCFormState extends State<KYCForm> {
     ApiHelper apiHelper=new ApiHelper();
     String urldata=ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getKYCDetails+"?q="+apiHelper.getRandomnumber()+"&user_id="+usr.id;
 
-    String data1=await apiHelper.getApiResponse(urldata);
+    String data1=await apiHelper.getApiResponse(urldata,context);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
 

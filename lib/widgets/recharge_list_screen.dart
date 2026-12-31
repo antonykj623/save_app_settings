@@ -59,7 +59,7 @@ class _RechargeListScreenState extends State<RechargeListScreen> {
     }
 
 ApiHelper apiHelper=new ApiHelper();
-String response=await apiHelper.getApiResponse(ApiMethodeCredentials.saveapp_rechargebaseurl+ApiMethodeCredentials.getRechargeLists+"?q="+apiHelper.getRandomnumber()+"&date="+date);
+String response=await apiHelper.getApiResponse(ApiMethodeCredentials.saveapp_rechargebaseurl+ApiMethodeCredentials.getRechargeLists+"?q="+apiHelper.getRandomnumber()+"&date="+date,context);
 
 var json=jsonDecode(response);
     RechargeListEntity rechargeListEntity=RechargeListEntity.fromJson(json);
@@ -373,7 +373,7 @@ if(rechargeListEntity.status==1)
 
                         ApiHelper apiHelper=new ApiHelper();
 
-                        String response=await apiHelper.getApiResponse(ApiMethodeCredentials.saveapp_rechargebaseurl+ApiMethodeCredentials.retryrechargetest+"?timestamp="+apiHelper.getRandomnumber()+"&transactionid="+rdata[index].rechargid.toString());
+                        String response=await apiHelper.getApiResponse(ApiMethodeCredentials.saveapp_rechargebaseurl+ApiMethodeCredentials.retryrechargetest+"?timestamp="+apiHelper.getRandomnumber()+"&transactionid="+rdata[index].rechargid.toString(),context);
 
                         Navigator.pop(context);
                         _getRechargeList(date, false);

@@ -2,9 +2,11 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:recharge_retry/widgets/loginpage.dart';
 import 'dart:developer' as developer;
 
 import '../widgets/native_prefs.dart';
+import 'deviceinfohelper.dart';
 
 String baseurl = "https://mysaving.in/IntegraAccount/api/";
 
@@ -34,14 +36,17 @@ class ApiHelper {
     );
   }
 
-  Future<String> getApiResponse(String url) async {
+  Future<String> getApiResponse(String url,BuildContext context) async {
 
+    final helper = DeviceInfoHelper();
+    final deviceInfo = await helper.buildDeviceInfoString();
     String? token=await NativePrefs.getValue("Token");
 
     Map<String, String> headers = {
 
       "Content-Type": "application/json",
-      'Authorization':(token!=null)? token : ""
+      'Authorization':(token!=null)? token : "",
+      'X-Device-Id':deviceInfo
 
     };
 
@@ -56,7 +61,20 @@ print(url);
     if (response.statusCode == 200) {
       developer.log(response.body, name: "API response");
       return response.body;
-    } else {
+    }
+    else if(response.statusCode == 401){
+
+      await NativePrefs.saveValue("user_id", "");
+      await NativePrefs.saveValue("Token", "");
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Unauthorizaed')),
+      );
+      Navigator.pushReplacement(context,
+          MaterialPageRoute(builder: (context) => LoginPage()));
+
+      return "";
+    }
+    else {
       throw Exception(
         'Failed to load data: ${response.statusCode} - ${response.body}',
       );
@@ -64,15 +82,18 @@ print(url);
   }
 
 
-  Future<String> postApiResponse(String url, Map <String,String> postData) async {
+  Future<String> postApiResponse(String url, Map <String,String> postData,BuildContext context) async {
     print(url);
+    final helper = DeviceInfoHelper();
+    final deviceInfo = await helper.buildDeviceInfoString();
     print("parameters: "+postData.toString());
     String? token=await NativePrefs.getValue("Token");
     final response = await http.post(
       Uri.parse(url),
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
-        'Authorization':(token!=null)? token : ""
+        'Authorization':(token!=null)? token : "",
+        'X-Device-Id':deviceInfo
 
 
       },
@@ -82,7 +103,20 @@ print(url);
     if (response.statusCode == 200) {
       developer.log(response.body, name: "API response");
       return response.body;
-    } else {
+    }
+    else if(response.statusCode == 401){
+
+      await NativePrefs.saveValue("user_id", "");
+      await NativePrefs.saveValue("Token", "");
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Unauthorizaed')),
+      );
+      Navigator.pushReplacement(context,
+          MaterialPageRoute(builder: (context) => LoginPage()));
+
+      return "";
+    }
+    else {
       throw Exception(
         'Failed to post data: ${response.statusCode} - ${response.body}',
       );

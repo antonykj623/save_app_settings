@@ -152,7 +152,7 @@ class _DthPaymentScreenState extends State<DthPaymentScreen> {
 
 ApiHelper apiHelper=new ApiHelper();
 
-String responsedata=await apiHelper.postApiResponse(url1, params);
+String responsedata=await apiHelper.postApiResponse(url1, params,context);
 
 Map a=jsonDecode(responsedata);
 String urltoLoad=a["urltoLoad"];
@@ -178,7 +178,7 @@ loadResult(String url1,String transactionId)async
 
     ApiHelper apiHelper =new ApiHelper();
 
-    String response=await apiHelper.getApiResponse(url1);
+    String response=await apiHelper.getApiResponse(url1,context);
 
     Map jsonObject = jsonDecode(response);
 
@@ -280,7 +280,7 @@ loadResult(String url1,String transactionId)async
 
 
     ApiHelper apiHelper=new ApiHelper();
-    String responsedata=await apiHelper.postApiResponse(urldata, params);
+    String responsedata=await apiHelper.postApiResponse(urldata, params,context);
 
     final Map<String, dynamic> jsonObject = jsonDecode(responsedata);
 
@@ -309,7 +309,7 @@ loadResult(String url1,String transactionId)async
     String urldata="https://mysaving.in/IntegraAccount/api/updateRechargeStatusRetry.php?timestamp="+DateTime.now().microsecondsSinceEpoch.toString();
 
     ApiHelper apiHelper=new ApiHelper();
-    String responsedata=await apiHelper.postApiResponse(urldata, params);
+    String responsedata=await apiHelper.postApiResponse(urldata, params,context);
 
     final Map<String, dynamic> jsonObject = jsonDecode(responsedata);
 
@@ -353,7 +353,7 @@ loadResult(String url1,String transactionId)async
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.getApiResponse(urldata);
+    String response=await apiHelper.getApiResponse(urldata,context);
 
 
 
@@ -395,7 +395,7 @@ loadResult(String url1,String transactionId)async
 
         String urldata1="https://mysaving.in/IntegraAccount/api/PostTransactionata.php";
 
-        String response1=await apiHelper.postApiResponse(urldata1,params);
+        String response1=await apiHelper.postApiResponse(urldata1,params,context);
         WidgetsBinding.instance.addPostFrameCallback((_) {
           Navigator.pop(context);
         });
@@ -434,7 +434,7 @@ loadResult(String url1,String transactionId)async
 
     String urldata1="https://mysaving.in/IntegraAccount/ecommerce_api/getPaymentCredentials.php";
 
-    String response1=await apiHelper.postApiResponse(urldata1, {});
+    String response1=await apiHelper.postApiResponse(urldata1, {},context);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Navigator.pop(context);
     });
@@ -453,7 +453,7 @@ loadResult(String url1,String transactionId)async
     String  methode = "https://mysaveapp.com/generateHash.php?timestamp="+new DateTime.now().microsecondsSinceEpoch.toString();
 
 
-    String responsedata=await apiHelper.postApiResponse(methode, {"data":a});
+    String responsedata=await apiHelper.postApiResponse(methode, {"data":a},context);
 
     Map js = jsonDecode(responsedata);
 

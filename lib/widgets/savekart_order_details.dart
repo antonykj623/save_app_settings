@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../domain/cart_order_details_entity.dart';
 import '../domain/cart_order_entity.dart';
 import '../domain/useraddress.dart';
+import '../web/ApiMethodes.dart';
 import '../web/apiservices.dart';
 import 'package:intl/intl.dart';
 
@@ -90,7 +91,10 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
       ApiHelper apiHelper=new ApiHelper();
 
-      String response=await apiHelper.getApiResponse("https://mysaving.in/client/savekart_api/updatePaymentStatus.php?timestamp="+apiHelper.getRandomnumber()+"&id="+widget.cartOrderData.orderdata!.id.toString()+"&status="+paymentstatus.toString());
+      String urldata=ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.updatePaymentStatus+"?id="+widget.cartOrderData.orderdata!.id.toString()+"&timestamp="+apiHelper.getRandomnumber()+"&status="+paymentstatus.toString();
+
+
+      String response=await apiHelper.getApiResponse(urldata,context);
 
       print(response);
       Navigator.pop(context);
@@ -339,7 +343,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
                   ApiHelper apiHelper=new ApiHelper();
 
-                  String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/updateAddressForOffice.php?timestamp="+apiHelper.getRandomnumber(),mp);
+                  String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api/updateAddressForOffice.php?timestamp="+apiHelper.getRandomnumber(),mp,context);
 
                   print(response);
 

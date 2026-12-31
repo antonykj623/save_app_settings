@@ -359,7 +359,7 @@ class _DTHPlansScreenState extends State<DTHPlansScreen> {
 
     ApiHelper apiHelper=new ApiHelper();
 
-    String response=await apiHelper.getApiResponse(urldata);
+    String response=await apiHelper.getApiResponse(urldata,context);
 
 
 

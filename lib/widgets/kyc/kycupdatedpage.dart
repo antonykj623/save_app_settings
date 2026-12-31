@@ -58,7 +58,7 @@ class _KYCApprovedPageState extends State<KYCUpdatedPage> {
     try {
 
 
-      final response = await new ApiHelper().getApiResponse(url);
+      final response = await new ApiHelper().getApiResponse(url,context);
 
 
 
