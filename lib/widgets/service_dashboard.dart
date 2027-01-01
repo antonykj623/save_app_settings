@@ -44,55 +44,55 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
 
 
 
-  List<String>saveappkarticons=["Recharge","Wallet","Purchase Points","Invisible orders","Order List","BBPS Report","Change Order's User","Add new Address","Create new order","Register Complaints","Change Country","KYC Form"];
+  List<String>saveappkarticons=["Wallet","Invisible orders","Order List","Create new order","Change Country"];
 
   List<IconData> saveappkartIconData = [
 
 
-    Icons.phone_android,        // Recharge
+    // Recharge
     Icons.account_balance_wallet, // Wallet
-    Icons.shopping_cart,        // Purchase Points
+    // Icons.shopping_cart,        // Purchase Points
     Icons.visibility_off,       // Invisible orders
-    Icons.list_alt,             // Order List
-    Icons.receipt_long,         // BBPS Report
-    Icons.swap_horiz,           // Change Order's User
-    Icons.location_on,          // Add new Address
+     Icons.list_alt,             // Order List
+    // Icons.receipt_long,         // BBPS Report
+    // Icons.swap_horiz,           // Change Order's User
+
     Icons.add_box,
-    Icons.report_gmailerrorred,
+
     Icons.change_circle,
-    Icons.pending_actions
+
 
     // Create new order
   ];
 
 
-  List<String>saveappProcount=["Auto Pool Pro Count","Convert to Invoice","Save App Events","Kyc update data","KYC verified data"];
+  List<String>saveappProcount=["Auto Pool Pro Count","Convert to Invoice"];
   List<IconData> saveappProcountIcons = [
     Icons.auto_graph,
     Icons.update,
-    Icons.event,
-    Icons.info,
-    Icons.insert_drive_file_outlined
+    // Icons.event,
+    // Icons.info,
+    // Icons.insert_drive_file_outlined
 
     // Auto Pool Count List
   ];
 
 
-  List<String>weblinks=["Ambika multiservices","My saving","My Save app"];
+  List<String>weblinks=["My saving","My Save app"];
 
   List<IconData> weblinksIcons = [
-    Icons.public,        // Ambika multiservices
+      // Ambika multiservices
     Icons.savings,       // My saving
     Icons.language,      // My Save app
   ];
 
 
-  List<String>adminpanels=["SaveKart Admin","My Save Admin"];
-
-  List<IconData> adminpanelIcons = [
-    Icons.admin_panel_settings, // SaveKart Admin
-    Icons.manage_accounts,     // My Save Admin
-  ];
+  // List<String>adminpanels=["SaveKart Admin","My Save Admin"];
+  //
+  // List<IconData> adminpanelIcons = [
+  //   Icons.admin_panel_settings, // SaveKart Admin
+  //   Icons.manage_accounts,     // My Save Admin
+  // ];
 
   Timer? _timer;
   @override
@@ -244,14 +244,8 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
 
 
 
-                   if(index==0)
-                      {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => RechargeListScreen()),
-                        );
-                      }
-                    else if(index==1)
+
+                     if(index==0)
                       {
 
                         final selectedItem = await showDialog(
@@ -278,34 +272,34 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
                         }
                       }
 
-                    else if(index==2)
-                    {
-
-                      final selectedItem = await showDialog(
-                        context: context,
-                        builder: (context) => SearchListDialog(),
-                      );
-
-                      if (selectedItem != null) {
-
-                        UserData usr=selectedItem as UserData;
-
-                        //wallet balance
-
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => WalletPoints(usr),
-                          ),
-                        );
-
-
-                      }
-
-
-
-                    }
-                    else if(index==3)
+                    // else if(index==1)
+                    // {
+                    //
+                    //   final selectedItem = await showDialog(
+                    //     context: context,
+                    //     builder: (context) => SearchListDialog(),
+                    //   );
+                    //
+                    //   if (selectedItem != null) {
+                    //
+                    //     UserData usr=selectedItem as UserData;
+                    //
+                    //     //wallet balance
+                    //
+                    //     Navigator.push(
+                    //       context,
+                    //       MaterialPageRoute(
+                    //         builder: (_) => WalletPoints(usr),
+                    //       ),
+                    //     );
+                    //
+                    //
+                    //   }
+                    //
+                    //
+                    //
+                    // }
+                    else if(index==1)
                       {
 //invisible order
 
@@ -351,26 +345,15 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
 
 
                     }
-                    else if(index==4)
+                    else if(index==2)
                       {
                         Navigator.push(
                           context,
                           MaterialPageRoute(builder: (context) => SaveKartOrders()),
                         );
                       }
-                    else if(index==5)
-                      {
 
-                      }
-                    else if(index==6)
-                      {
-
-                      }
-                    else if (index==7)
-                      {
-
-                      }
-                    else if(index==8)
+                    else if(index==3)
                       {
 
                         final selectedItem = await showDialog(
@@ -420,19 +403,8 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
                         }
 
                       }
-                    else if(index==9)
-                      {
 
-
-
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => ComplaintListPage()),
-                        );
-
-
-                      }
-                    else if (index==10) {
+                    else if (index==4) {
 
 
                      final selectedItem = await showDialog(
@@ -459,30 +431,7 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
 
 
                     }
-                    else if(index==11){
 
-                     final selectedItem = await showDialog(
-                       context: context,
-                       builder: (context) => SearchListDialog(),
-                     );
-
-                     if (selectedItem != null) {
-
-                       UserData usr=selectedItem as UserData;
-
-                       //wallet balance
-
-//CountryStateForm
-
-                       Navigator.push(
-                         context,
-                         MaterialPageRoute(builder: (context) => KYCForm(usr)),
-                       );
-
-
-                     }
-
-                   }
 
                   },
                 )
@@ -548,30 +497,30 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
                           MaterialPageRoute(builder: (context) => UpdateOrderToInvoice()),
                         );
                       }
-                    else if(index==2)
-                      {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => EventListScreen()),
-                        );
-
-                      }
-                    else if(index ==3)
-                      {
-
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => KYCUpdatedPage()),
-                        );
-
-                      }
-                    else if(index ==4)
-                    {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => KYCApprovedPage()),
-                      );
-                    }
+                    // else if(index==2)
+                    //   {
+                    //     Navigator.push(
+                    //       context,
+                    //       MaterialPageRoute(builder: (context) => EventListScreen()),
+                    //     );
+                    //
+                    //   }
+                    // else if(index ==3)
+                    //   {
+                    //
+                    //     Navigator.push(
+                    //       context,
+                    //       MaterialPageRoute(builder: (context) => KYCUpdatedPage()),
+                    //     );
+                    //
+                    //   }
+                    // else if(index ==4)
+                    // {
+                    //   Navigator.push(
+                    //     context,
+                    //     MaterialPageRoute(builder: (context) => KYCApprovedPage()),
+                    //   );
+                    // }
 
                   },
                 )
@@ -617,17 +566,19 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
                   ),
                   onTap: (){
 
-                    if(index==0)
-                      {
-                        openUrl("https://ambikamultiservices.com/Login");
-                      }
+                    // if(index==0)
+                    //   {
+                    //     openUrl("https://ambikamultiservices.com/Login");
+                    //   }
+                    //
+                    // else
 
-                    else if(index==1)
+                      if(index==0)
                       {
                         openUrl("https://mysaving.in/");
                       }
 
-                    else if(index==2)
+                    else if(index==1)
                       {
                         openUrl("https://mysaveapp.com/");
                       }
@@ -643,65 +594,65 @@ class _SaveAppServicesScreenState extends State<SaveAppServicesScreen> {
               },
             ),
             const SizedBox(height: 24),
-            const Text(
-              "Admin Panel Links",
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            // const Text(
+            //   "Admin Panel Links",
+            //   style: TextStyle(
+            //     fontSize: 16,
+            //     fontWeight: FontWeight.bold,
+            //   ),
+            // ),
+            //
+            // const SizedBox(height: 12),
 
-            const SizedBox(height: 12),
-
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: adminpanels.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 12,
-              ),
-              itemBuilder: (context, index) {
-                return GestureDetector(
-
-                  child: serviceItemModified(
-                    icon: adminpanelIcons[index],
-                    title: adminpanels[index],
-                  ),
-                  onTap: () async {
-                  //  List<String>adminpanels=["SaveKart Admin","My Save Admin"];
-
-                    if(index==0)
-                      {
-//https://mysaving.in/web/savecartadmin
-
-
-
-                      openUrl("https://mysaving.in/web/savecartadmin");
-                      // Change URL based on platform
-
-
-                      }
-                    else if(index==1) {
-//https://mysaving.in/index.php/web/loguser
-
-
-                      openUrl("https://mysaving.in/index.php/web/loguser");
-
-                      // Change URL based on platform
-
-                    }
-
-                  },
-                );
-
-
-
-
-
-              },
-            ),
+//             GridView.builder(
+//               shrinkWrap: true,
+//               physics: const NeverScrollableScrollPhysics(),
+//               itemCount: adminpanels.length,
+//               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+//                 crossAxisCount: 3,
+//                 crossAxisSpacing: 12,
+//                 mainAxisSpacing: 12,
+//               ),
+//               itemBuilder: (context, index) {
+//                 return GestureDetector(
+//
+//                   child: serviceItemModified(
+//                     icon: adminpanelIcons[index],
+//                     title: adminpanels[index],
+//                   ),
+//                   onTap: () async {
+//                   //  List<String>adminpanels=["SaveKart Admin","My Save Admin"];
+//
+//                     if(index==0)
+//                       {
+// //https://mysaving.in/web/savecartadmin
+//
+//
+//
+//                       openUrl("https://mysaving.in/web/savecartadmin");
+//                       // Change URL based on platform
+//
+//
+//                       }
+//                     else if(index==1) {
+// //https://mysaving.in/index.php/web/loguser
+//
+//
+//                       openUrl("https://mysaving.in/index.php/web/loguser");
+//
+//                       // Change URL based on platform
+//
+//                     }
+//
+//                   },
+//                 );
+//
+//
+//
+//
+//
+//               },
+//             ),
           ],
         ),
       ),

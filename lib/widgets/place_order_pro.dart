@@ -10,10 +10,12 @@ import '../domain/cartDataExist.dart';
 import '../domain/protracker_entity.dart';
 import '../web/ApiMethodes.dart';
 import '../web/apiservices.dart';
+import '../web/deviceinfohelper.dart';
 import 'dialogbox/quatityselector.dart';
 import 'dart:developer' as developer;
 import 'package:http/http.dart' as http;
 
+import 'loginpage.dart';
 import 'native_prefs.dart';
 
 class PlaceOrderPro extends StatefulWidget {
@@ -105,31 +107,21 @@ class _PlaceOrderProState extends State<PlaceOrderPro> {
 
   Future<void> getAddressList() async {
 
-
+    final helper = DeviceInfoHelper();
+    final deviceInfo = await helper.buildDeviceInfoString();
     ApiHelper apiHelper=new ApiHelper();
 
 
 
-    final url = Uri.parse(
-      "https://mysaving.in/IntegraAccount/ecommerce_api_web/getAddressList.php?userid="+usr.id+"&q="+apiHelper.getRandomnumber(),
-    );
 
-    print(url);
     try {
-      String? token=await NativePrefs.getValue("Token");
+      ApiHelper apiHelper=new ApiHelper();
+      String response=await apiHelper.getApiResponse(ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.getAddressList+"?userid="+usr.id+"&q="+apiHelper.getRandomnumber(), context);
 
-      Map<String, String> headers = {
+      developer.log(response, name: "API response");
 
-        "Content-Type": "application/json",
-        'Authorization':(token!=null)? token : ""
 
-      };
-      final response = await http.get(url,headers: headers);
-
-      developer.log(response.body, name: "API response");
-
-      if (response.statusCode == 200) {
-        final jsonData = jsonDecode(response.body);
+        final jsonData = jsonDecode(response);
 
         if (jsonData["status"] == 1) {
           setState(() {
@@ -141,7 +133,8 @@ class _PlaceOrderProState extends State<PlaceOrderPro> {
 //loading = false;
           });
         }
-      }
+
+
     } catch (e) {
       setState(() {
         //loading = false;
@@ -379,7 +372,7 @@ class _PlaceOrderProState extends State<PlaceOrderPro> {
                             mp["user_id"] = usr.id.toString();
                             ApiHelper apiHelper = new ApiHelper();
                             String response = await apiHelper.postApiResponse(
-                                "https://mysaving.in/IntegraAccount/ecommerce_api_web/createComplimentryOrder.php" +
+                               ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.createComplimentry +
                                     "?timestamp=" + apiHelper.getRandomnumber(),
                                 mp,context);
                             Navigator.pop(context);
@@ -688,7 +681,7 @@ class _PlaceOrderProState extends State<PlaceOrderPro> {
 
                                             ApiHelper apiHelper=new ApiHelper();
 
-                                            String response=await apiHelper.postApiResponse("https://mysaving.in/IntegraAccount/ecommerce_api_web/addAddress.php"+"?timestamp="+apiHelper.getRandomnumber(),ap,context);
+                                            String response=await apiHelper.postApiResponse(ApiMethodeCredentials.ecommerce_baseurl+ApiMethodeCredentials.addAddress+"?timestamp="+apiHelper.getRandomnumber(),ap,context);
 
                                             print(response);
 

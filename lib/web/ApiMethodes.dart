@@ -15,10 +15,14 @@ class ApiMethodeCredentials{
   static const productimageurl="https://mysaving.in/cart/";
 
 
+  static String updateWalletBalanceStaff="update-wallet-balance-staff";
   static String updatePaymentStatus="update-payment-status";
   static String getProfilebyID="profile-by-id";
   // static String getAddressByidoffice="getAddressByidoffice.php";
   static String getAddressByidoffice="address-by-id-office";
+  static String getAddressList="address-list";
+  static String createComplimentry="create-complimentry-order";
+  static String addAddress="add-address";
 
   // static String addNewAddress="addNewAddress.php";
   static String addNewAddress="add-new-address";
@@ -60,7 +64,8 @@ class ApiMethodeCredentials{
   // static String userLoginForStaff="userLoginForStaff.php";
   static String userLoginForStaff="login";
   static String callCollegue="callCollegue.php";
-  static String getProtrackerNotInvoice="getProtrackerNotInvoice.php";
+  // static String getProtrackerNotInvoice="getProtrackerNotInvoice.php";
+  static String getProtrackerNotInvoice="protracker-not-invoice";
   // static String createInvoiceByUpdateStatus="createInvoiceByUpdateStatus.php";
   static String createInvoiceByUpdateStatus="create-invoice-by-update-status";
   static String getEventList="getEventList.php";

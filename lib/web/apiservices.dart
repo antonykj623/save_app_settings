@@ -40,6 +40,7 @@ class ApiHelper {
 
     final helper = DeviceInfoHelper();
     final deviceInfo = await helper.buildDeviceInfoString();
+    print("deviceinfo : "+deviceInfo);
     String? token=await NativePrefs.getValue("Token");
 
     Map<String, String> headers = {
@@ -86,6 +87,7 @@ print(url);
     print(url);
     final helper = DeviceInfoHelper();
     final deviceInfo = await helper.buildDeviceInfoString();
+    print("deviceinfo : "+deviceInfo);
     print("parameters: "+postData.toString());
     String? token=await NativePrefs.getValue("Token");
     final response = await http.post(
