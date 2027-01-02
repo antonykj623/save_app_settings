@@ -76,6 +76,13 @@ print(url);
       return "";
     }
     else {
+      await NativePrefs.saveValue("user_id", "");
+      await NativePrefs.saveValue("Token", "");
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Unauthorizaed')),
+      );
+      Navigator.pushReplacement(context,
+          MaterialPageRoute(builder: (context) => LoginPage()));
       throw Exception(
         'Failed to load data: ${response.statusCode} - ${response.body}',
       );

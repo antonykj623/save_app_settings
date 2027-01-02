@@ -34,8 +34,10 @@ class ApiMethodeCredentials{
   // static String getwalletTransactionsForOffice="getwalletTransactionsForOffice.php";
   static String getwalletTransactionsForOffice="wallet-transactions-for-office";
 
-  static String updateInvisibleOrderData="updateInvisibleOrderData.php";
-  static String fetchOrderDetails="fetchOrderDetails.php";
+  // static String updateInvisibleOrderData="updateInvisibleOrderData.php";
+  static String updateInvisibleOrderData="update-invisible-order-data";
+  // static String fetchOrderDetails="fetchOrderDetails.php";
+  static String fetchOrderDetails="fetch-order-details";
   static String updateRechargeDetails="updateRechargeDetails.php";
   static String updateOperatorDetails="updateOperatorDetails.php";
   static String updateRechargeStatus="updateRechargeStatus.php";

@@ -10,5 +10,6 @@ class Assets {
   static const String assetsImg4 = 'assets/img_4.png';
   static const String assetsNewicon = 'assets/newicon.jpg';
   static const String assetsSc = 'assets/sc.png';
+  static const String assetsSicon = 'assets/sicon.png';
 
 }

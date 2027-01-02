@@ -122,7 +122,7 @@ class _MyHomePageState extends State<MyHomePage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
 
-            Image.asset("assets/icon.png",width: 100,height: 100,)
+            Image.asset("assets/sicon.png",width: 100,height: 100,)
 
 
 
